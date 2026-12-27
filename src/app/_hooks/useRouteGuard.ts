@@ -1,0 +1,22 @@
+
+import { useAuth } from "@/app/_hooks/useAuth";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
+
+export const useRouteGuard = () => {
+  const router = useRouter();
+  const { isLoading, session } = useAuth();
+
+  useEffect(() => {
+    if (isLoading) {
+      return;
+    }
+
+    // ログインしていないときはログインページに移動
+    if (session === null) {
+      router.replace("/login");
+    }
+  }, [isLoading, router, session]);
+
+  return { isAuthenticated: session !== null };
+};
