@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Blog.
 
-## Getting Started
+## 概要
 
-First, run the development server:
+Next.jsを使用して開発したブログアプリです。
+
+記事の閲覧や検索に加え、管理画面から投稿記事やカテゴリの編集・削除ができるようにしました。
+
+また、利用者が快適に操作できるように、デザインの統一や検索機能、お気に入り機能などを追加しました。
+
+## 開発環境・使用技術
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Prisma
+- Node.js
+- Git / GitHub
+
+## 主な機能
+
+### トップページ
+
+- 投稿記事の一覧表示
+- キーワード検索
+- カテゴリによる絞り込み
+- 記事の並び替え
+- お気に入り登録・解除
+- お気に入り記事のみの表示
+- カード形式・リスト形式の切り替え
+- 記事URLのコピー
+- 読了時間の表示
+- ページ上部へ戻る機能
+
+### カテゴリ管理
+
+- カテゴリの一覧表示
+- カテゴリの新規作成・編集・削除
+- カテゴリ名の検索
+- 登録件数の表示
+- 入力文字数の表示
+- カテゴリ名の重複チェック
+
+### 投稿記事管理
+
+- 投稿記事の一覧表示
+- 投稿記事の検索
+- カテゴリによる絞り込み
+- 記事の並び替え
+- 登録記事数・使用カテゴリ数の表示
+- 投稿記事の編集画面への移動
+
+### 投稿記事の編集
+
+- タイトル・本文の編集
+- カバー画像の変更
+- 画像のプレビュー表示
+- カテゴリの複数選択
+- 編集状態の表示
+- 編集内容の保存・リセット
+- 投稿記事の削除
+- 削除前の確認メッセージ
+
+## ページ構成
+
+| URL | 内容 |
+|---|---|
+| `/` | トップページ |
+| `/posts/[id]` | 投稿記事の詳細 |
+| `/admin/categories` | カテゴリ管理 |
+| `/admin/categories/new` | カテゴリの新規作成 |
+| `/admin/categories/[id]` | カテゴリの編集 |
+| `/admin/posts` | 投稿記事管理 |
+| `/admin/posts/[id]` | 投稿記事の編集・削除 |
+
+## 工夫した点
+
+### デザイン
+
+淡い青色と白色を中心とした配色に統一しました。角を丸くしたカードやボタンを使用し、情報を見やすく整理しました。また、編集や削除などの操作によってボタンの色を変え、直感的に操作できるようにしました。
+
+### 操作性
+
+検索機能や絞り込み機能、並び替え機能を追加し、目的の記事やカテゴリを見つけやすくしました。
+
+### お気に入り機能
+
+localStorageを使用し、ページを再読み込みしてもお気に入りの情報が保持されるようにしました。
+
+### 誤操作の防止
+
+入力チェックや文字数制限、削除前の確認メッセージを実装しました。また、処理中や変更がない場合にはボタンを無効にすることで、不要な操作を防ぐようにしました。
+
+### レスポンシブデザイン
+
+画面の横幅に応じてカードやボタンの配置が変化するようにしました。パソコンだけでなく、スマートフォンでも見やすく操作しやすいデザインを意識しました。
+
+## 起動方法
+
+必要なパッケージをインストールし、データベースの接続設定を行った後、開発サーバーを起動します。
 
 ```bash
+npm install
+npx prisma generate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+ブラウザで以下のURLにアクセスします。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 今後の課題
 
-## Learn More
+- ダークモードの追加
+- 画像の直接アップロード機能
+- ページ分割機能の追加
+- さらなる操作性の改善
 
-To learn more about Next.js, take a look at the following resources:
+## 開発情報
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- 2026年度 プログラミング3 
+- 知能情報コース 3年
+- 開発期間：2026年12月
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## GitHub
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+https://github.com/k-tsuji11/next-blog-app
